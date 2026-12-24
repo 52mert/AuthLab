@@ -2,7 +2,7 @@
 
 Self-hosted account management for ASP.NET Core and SQL Server. AuthLab pairs a user API with a separate, loopback-only management API. Two React clients demonstrate the browser flows. The current UI is in Turkish.
 
-**Development preview · proposed v0.1.0-alpha** — built for local evaluation. This snapshot has not been audited for production use. Start with synthetic accounts and an isolated SQL Server instance.
+**Development preview · v0.1.0-alpha** — built for local evaluation. This snapshot has not been audited for production use. Start with synthetic accounts and an isolated SQL Server instance.
 
 [Local setup](docs/SETUP.md) · [Architecture and routes](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -39,3 +39,7 @@ For a working browser demo, follow [the Windows setup guide](docs/SETUP.md). The
 ## Limits and next steps
 
 SQL Server is the only supported database provider. The installer is Windows-oriented. There is no published SDK, hosted service or one-command integration. Planned work includes a reusable project launcher, browser integration tests across applications and an English UI. No provider secrets, private deployment profiles or user databases are distributed.
+
+## License
+
+[MIT](LICENSE)
