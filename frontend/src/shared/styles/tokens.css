@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* AuthLab Matte Dark Navy + Turquoise Design Tokens */
+  --al-bg-canvas: #0b111e;
+  --al-bg-surface: #101829;
+  --al-bg-surface-raised: #141f35;
+  --al-bg-surface-hover: #182540;
+  --al-bg-input: #0e1626;
+
+  --al-border-subtle: #1e2d47;
+  --al-border-default: #273957;
+  --al-border-strong: #374f78;
+
+  --al-text-primary: #f1f5f9;
+  --al-text-secondary: #94a3b8;
+  --al-text-muted: #7c8ea8;
+
+  /* Primary Turquoise (WCAG AA >= 5.4:1 with white text) */
+  --al-accent: #0f766e;
+  --al-accent-hover: #0d8a80;
+  --al-accent-active: #0c655e;
+  --al-accent-border: #14b8a6;
+  --al-accent-bright: #2dd4bf;
+  --al-accent-soft: rgba(20, 184, 166, 0.14);
+
+  /* Semantic Status */
+  --al-danger: #f87171;
+  --al-danger-bg: rgba(127, 29, 29, 0.28);
+  --al-danger-border: rgba(248, 113, 113, 0.42);
+  --al-danger-solid: #b91c1c;
+  --al-danger-solid-hover: #dc2626;
+
+  --al-success: #34d399;
+  --al-success-bg: rgba(6, 78, 59, 0.32);
+  --al-success-border: rgba(52, 211, 153, 0.38);
+
+  --al-warning: #fbbf24;
+  --al-warning-bg: rgba(120, 53, 15, 0.3);
+  --al-warning-border: rgba(251, 191, 36, 0.38);
+
+  --al-info: #38bdf8;
+  --al-info-bg: rgba(12, 74, 110, 0.32);
+  --al-info-border: rgba(56, 189, 248, 0.38);
+
+  --al-focus-ring: #2dd4bf;
+  --al-font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --al-font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--al-bg-canvas);
+  color: var(--al-text-primary);
+  font-family: var(--al-font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-code {
+  font-family: var(--al-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible keyboard focus across all interactive controls */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--al-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Dark theme autofill indicator without blinding white flash (Modern Web Guidance) */
+input:is(:autofill, :-webkit-autofill),
+textarea:is(:autofill, :-webkit-autofill) {
+  box-shadow:
+    inset 0 0 0 1.5px var(--al-accent-border),
+    inset 0 0 0 100vmax var(--al-bg-input);
+  -webkit-text-fill-color: var(--al-text-primary);
+  caret-color: var(--al-text-primary);
+  border-color: var(--al-accent-border);
+}
+
+input:is(:autofill, :-webkit-autofill):focus-visible {
+  outline: 2px solid var(--al-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> modal scroll containment & styling (Modern Web Guidance) */
+dialog.al-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border: 1px solid var(--al-border-default);
+  border-radius: 10px;
+  background-color: var(--al-bg-surface);
+  color: var(--al-text-primary);
+  box-shadow: 0 24px 64px rgba(2, 6, 23, 0.72);
+}
+
+dialog.al-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.al-dialog::backdrop {
+  background-color: rgba(4, 8, 18, 0.76);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Visually hidden utility for screen reader live regions */
+.sr-only-region {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Responsive Admin Table -> Mobile Cards via @container (Modern Web Guidance) */
+.al-table-region {
+  container-type: inline-size;
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--al-border-subtle);
+  border-radius: 8px;
+  background-color: var(--al-bg-surface);
+}
+
+.al-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.al-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: var(--al-bg-surface-raised);
+  color: var(--al-text-secondary);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--al-border-subtle);
+  white-space: nowrap;
+}
+
+.al-table tbody td,
+.al-table tbody th {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--al-border-subtle);
+  vertical-align: middle;
+  font-weight: 400;
+}
+
+.al-table tbody tr:last-child td,
+.al-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.al-table tbody tr:hover {
+  background-color: rgba(24, 37, 64, 0.45);
+}
+
+@container (max-width: 760px) {
+  .al-table-region {
+    border: none;
+    background-color: transparent;
+    overflow-x: visible;
+  }
+
+  .al-table,
+  .al-table tbody,
+  .al-table tr,
+  .al-table th,
+  .al-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .al-table thead {
+    display: none;
+  }
+
+  .al-table tbody tr {
+    margin-block-end: 12px;
+    padding: 14px;
+    border: 1px solid var(--al-border-subtle);
+    border-radius: 8px;
+    background-color: var(--al-bg-surface);
+  }
+
+  .al-table tbody tr:last-child {
+    margin-block-end: 0;
+  }
+
+  .al-table tbody th,
+  .al-table tbody td {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(30, 45, 71, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .al-table tbody td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    padding-top: 10px;
+  }
+
+  .al-table tbody th::before,
+  .al-table tbody td::before {
+    content: attr(data-label);
+    color: var(--al-text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .al-table tbody th[data-label='']::before,
+  .al-table tbody td[data-label='']::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
